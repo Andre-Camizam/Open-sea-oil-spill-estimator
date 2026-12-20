@@ -9,7 +9,6 @@ The program detects bright slicks on open water using a robust spectral anomaly 
 ```
 Open-sea-oil-spill-estimator/
 ├── README.md
-├── LICENSE
 ├── requirements.txt
 ├── data/
 │   └── <scene>/             # .tiff bands: B02 B03 B04 B05 B06 B07 B08 B8A B11 B12
