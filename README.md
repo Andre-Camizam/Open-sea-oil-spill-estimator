@@ -6,8 +6,6 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue.svg">
-  <img alt="Sentinel-2" src="https://img.shields.io/badge/data-Sentinel--2-2b6cb0.svg">
 </p>
 
 ---
