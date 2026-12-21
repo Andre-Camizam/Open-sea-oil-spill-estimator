@@ -17,7 +17,8 @@ from water_mask import non_water_mask
 from anomaly import spectral_anomaly
 from segmentation import detect_oil
 from thickness import classify_thickness, pixel_thickness, estimate_area_volume
-from outputs import figure_oil, figure_thickness, show_figures, save_mask
+from outputs import (figure_oil, figure_thickness, show_figures, save_mask,
+                     save_summary, save_thickness, results_text)
 
 
 def main():
@@ -40,9 +41,12 @@ def main():
     res = estimate_area_volume(mask, classes, scene['pixel_area_m2'])
 
     thickness_um = pixel_thickness(mask, classes)
+    info = results_text(res)
     save_mask(mask, scene['profile'], output / 'oil_mask.tif')
-    figure_oil(scene['rgb_norm'], mask, output / 'detected_oil.png')
-    figure_thickness(mask, thickness_um, output / 'thickness_per_pixel.png')
+    save_thickness(thickness_um, scene['profile'], output / 'thickness_um.tif')
+    figure_oil(scene['rgb_norm'], mask, output / 'detected_oil.png', info)
+    figure_thickness(mask, thickness_um, output / 'thickness_per_pixel.png', info)
+    save_summary(res, int(mask.sum()), scene['pixel_area_m2'], folder.name, output)
 
     print(f"Estimated area: {res['area_m2']:,.2f} m²")
     print('\nEstimated volume by range')
@@ -50,7 +54,7 @@ def main():
     print(f"Maximum: {res['vol_max_m3']:.2f} m³  |  {res['vol_max_bbl']:.2f} barrels")
 
     if args.show:
-        show_figures(scene['rgb_norm'], mask, thickness_um)   # one window with both figures
+        show_figures(scene['rgb_norm'], mask, thickness_um, info)   # one window with both figures
 
 
 if __name__ == '__main__':

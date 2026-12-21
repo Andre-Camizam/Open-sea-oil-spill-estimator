@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent   # repository root
 
 # --- scene ---
-SCENE      = '37.60, 20.85_070817'    # folder name inside data/
+SCENE      = '37.60, 20.85_270817'    # folder name inside data/
 DATA_DIR   = ROOT / 'data' / SCENE        # Sentinel-2 L2A bands (.tiff)
 OUTPUT_DIR = ROOT / 'results' / SCENE     # georeferenced mask and figures
 

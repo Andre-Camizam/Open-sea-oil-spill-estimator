@@ -1,0 +1,8 @@
+Scene: 37.60, 20.85_270817
+Pixel area: 81.19 m²
+Detected pixels: 1,588
+Estimated area: 128,921.79 m²  (0.1289 km²)
+
+Estimated volume by range
+Minimum: 0.18 m³  |  1.13 barrels
+Maximum: 1.91 m³  |  12.03 barrels
